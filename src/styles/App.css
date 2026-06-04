@@ -1,0 +1,89 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #2563eb;
+  color: #fff;
+}
+
+.header__brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.header__nav {
+  display: flex;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+.header__nav a {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.header__nav a:hover,
+.header__nav a:focus-visible {
+  opacity: 0.85;
+}
+
+.home {
+  padding: 2rem 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.search-bar {
+  margin-bottom: 1.25rem;
+}
+
+.search-bar__input {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar__input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.home__placeholder {
+  margin-top: 0.75rem;
+  color: #475569;
+}
+
+.not-found,
+.placeholder-page {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.not-found h2,
+.placeholder-page h2 {
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+.not-found p {
+  margin-bottom: 1rem;
+  color: #475569;
+}
+
+.not-found a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
