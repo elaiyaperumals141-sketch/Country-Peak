@@ -149,6 +149,32 @@
   margin-right: 0.35rem;
 }
 
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--button-border);
+  border-radius: 999px;
+  background: var(--button-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.fav-btn:hover,
+.fav-btn:focus-visible {
+  transform: translateY(-1px);
+}
+
+.fav-btn--saved {
+  border-color: #f45959;
+  background: rgba(244, 89, 89, 0.1);
+  color: #d13232;
+}
+
 .home__status {
   margin-top: 1rem;
   color: var(--muted);
