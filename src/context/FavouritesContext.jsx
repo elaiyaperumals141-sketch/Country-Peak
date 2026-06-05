@@ -1,0 +1,45 @@
+import { createContext, useReducer, useEffect, useContext } from 'react'
+
+const FavouritesContext = createContext()
+
+function favouritesReducer(state, action) {
+  switch (action.type) {
+    case 'ADD_FAVOURITE': {
+      const alreadySaved = state.some((country) => country.cca3 === action.payload.cca3)
+      if (alreadySaved) {
+        return state
+      }
+      return [...state, action.payload]
+    }
+    case 'REMOVE_FAVOURITE':
+      return state.filter((country) => country.cca3 !== action.payload)
+    default:
+      return state
+  }
+}
+
+function getInitialFavourites() {
+  try {
+    return JSON.parse(localStorage.getItem('favourites') || '[]')
+  } catch (error) {
+    return []
+  }
+}
+
+export function FavouritesProvider({ children }) {
+  const [favourites, dispatch] = useReducer(favouritesReducer, [], getInitialFavourites)
+
+  useEffect(() => {
+    localStorage.setItem('favourites', JSON.stringify(favourites))
+  }, [favourites])
+
+  return (
+    <FavouritesContext.Provider value={{ favourites, dispatch }}>
+      {children}
+    </FavouritesContext.Provider>
+  )
+}
+
+export function useFavourites() {
+  return useContext(FavouritesContext)
+}
