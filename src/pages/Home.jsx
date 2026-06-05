@@ -12,7 +12,9 @@ function Home() {
   const [sortBy, setSortBy] = useState('')
 
   useEffect(() => {
-    if (!query) {
+    const trimmedQuery = query.trim()
+
+    if (!trimmedQuery) {
       setCountries([])
       setError(null)
       setLoading(false)
@@ -25,7 +27,7 @@ function Home() {
       setLoading(true)
       setError(null)
 
-      fetch(`https://restcountries.com/v3.1/name/${query}`)
+      fetch(`https://restcountries.com/v3.1/name/${trimmedQuery}`)
         .then((res) => {
           if (!res.ok) {
             throw new Error('No countries found.')
@@ -81,8 +83,12 @@ function Home() {
         </div>
       )}
 
-      {!loading && !error && displayed.length === 0 && !query && (
+      {!loading && !error && displayed.length === 0 && !query.trim() && (
         <p className="home__status">Start searching to explore countries.</p>
+      )}
+
+      {!loading && !error && displayed.length === 0 && query.trim() && (
+        <p className="home__status">No countries found for this query or region.</p>
       )}
     </main>
   )
