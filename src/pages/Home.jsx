@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import SearchBar from '../components/SearchBar'
+import FilterBar from '../components/FilterBar'
 import CountryCard from '../components/CountryCard'
 
 function Home() {
@@ -7,12 +8,16 @@ function Home() {
   const [countries, setCountries] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [region, setRegion] = useState('All')
+  const [sortBy, setSortBy] = useState('')
 
   useEffect(() => {
     if (!query) {
       setCountries([])
       setError(null)
       setLoading(false)
+      setRegion('All')
+      setSortBy('')
       return
     }
 
@@ -43,22 +48,40 @@ function Home() {
     return () => clearTimeout(timer)
   }, [query])
 
+  const displayed = [...countries]
+    .filter((country) => region === 'All' || country.region === region)
+    .sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.common.localeCompare(b.name.common)
+      }
+      if (sortBy === 'population') {
+        return b.population - a.population
+      }
+      return 0
+    })
+
   return (
     <main className="home">
       <SearchBar query={query} onQueryChange={setQuery} />
+      <FilterBar
+        region={region}
+        onRegionChange={setRegion}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+      />
 
       {loading && <p className="home__status">Loading...</p>}
       {error && !loading && <p className="home__status home__status--error">{error}</p>}
 
-      {!loading && !error && countries.length > 0 && (
+      {!loading && !error && displayed.length > 0 && (
         <div className="cards-grid">
-          {countries.map((country) => (
+          {displayed.map((country) => (
             <CountryCard key={country.cca3} country={country} />
           ))}
         </div>
       )}
 
-      {!loading && !error && countries.length === 0 && !query && (
+      {!loading && !error && displayed.length === 0 && !query && (
         <p className="home__status">Start searching to explore countries.</p>
       )}
     </main>

@@ -4,12 +4,12 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: #2563eb;
-  color: #fff;
+  background: var(--header-bg);
+  color: var(--header-text);
 }
 
 .header__brand {
-  color: #fff;
+  color: var(--header-text);
   text-decoration: none;
   font-size: 1.25rem;
   font-weight: 700;
@@ -19,10 +19,11 @@
   display: flex;
   gap: 1rem;
   font-weight: 600;
+  align-items: center;
 }
 
 .header__nav a {
-  color: #fff;
+  color: var(--header-text);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -32,31 +33,65 @@
   opacity: 0.85;
 }
 
+.theme-toggle {
+  border: 1px solid var(--button-border);
+  border-radius: 999px;
+  background: var(--button-bg);
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  transform: translateY(-1px);
+}
+
 .home {
   padding: 2rem 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  align-items: flex-end;
+}
+
+.filter-bar__label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: var(--text);
+  gap: 0.5rem;
+}
+
+.filter-bar select,
+.search-bar__input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--input-bg);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
 .search-bar {
   margin-bottom: 1.25rem;
 }
 
-.search-bar__input {
-  width: 100%;
-  max-width: 520px;
-  padding: 0.9rem 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 12px;
-  font-size: 1rem;
-  color: #111827;
-  background: #fff;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-bar__input:focus {
-  border-color: #2563eb;
+.search-bar__input:focus,
+.filter-bar select:focus {
+  border-color: var(--focus-border);
   box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
 }
 
@@ -69,7 +104,7 @@
 
 .card {
   display: block;
-  background: #ffffff;
+  background: var(--card-bg);
   border-radius: 18px;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
   color: inherit;
@@ -98,34 +133,34 @@
 .card__name {
   margin: 0 0 0.75rem;
   font-size: 1.1rem;
-  color: #111827;
+  color: var(--text);
 }
 
 .card__body p {
   margin: 0.45rem 0;
-  color: #475569;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
 .card__body p span {
   display: inline-block;
-  color: #111827;
+  color: var(--text);
   font-weight: 600;
   margin-right: 0.35rem;
 }
 
 .home__status {
   margin-top: 1rem;
-  color: #475569;
+  color: var(--muted);
 }
 
 .home__status--error {
-  color: #b91c1c;
+  color: var(--error);
 }
 
 .home__placeholder {
   margin-top: 0.75rem;
-  color: #475569;
+  color: var(--muted);
 }
 
 .country-page {
@@ -138,10 +173,10 @@
   display: inline-flex;
   align-items: center;
   padding: 0.75rem 1.1rem;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
+  border: 1px solid var(--button-border);
+  background: var(--button-bg);
   border-radius: 10px;
-  color: #111827;
+  color: var(--text);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   margin-bottom: 1.75rem;
@@ -176,12 +211,12 @@
 .country-page__name {
   margin: 0;
   font-size: 2rem;
-  color: #111827;
+  color: var(--text);
 }
 
 .country-page__official {
   margin: 0;
-  color: #475569;
+  color: var(--muted);
   font-size: 1rem;
 }
 
@@ -193,11 +228,11 @@
 
 .country-page__details p {
   margin: 0.55rem 0;
-  color: #475569;
+  color: var(--muted);
 }
 
 .country-page__details span {
-  color: #111827;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -216,20 +251,20 @@
 .border-badge {
   display: inline-flex;
   padding: 0.55rem 0.9rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--button-border);
   border-radius: 999px;
   font-size: 0.9rem;
-  color: #111827;
-  background: #ffffff;
+  color: var(--text);
+  background: var(--card-bg);
 }
 
 .page-status {
   padding: 1rem 0;
-  color: #475569;
+  color: var(--muted);
 }
 
 .page-status--error {
-  color: #b91c1c;
+  color: var(--error);
 }
 
 @media (max-width: 900px) {
@@ -247,16 +282,16 @@
 .not-found h2,
 .placeholder-page h2 {
   margin-bottom: 0.75rem;
-  color: #111827;
+  color: var(--text);
 }
 
 .not-found p {
   margin-bottom: 1rem;
-  color: #475569;
+  color: var(--muted);
 }
 
 .not-found a {
-  color: #2563eb;
+  color: var(--header-bg);
   text-decoration: none;
-  font-weight: 600;
 }
+
